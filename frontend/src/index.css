@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --color-bg-primary: #0f172a;
+    --color-bg-card: #1e293b;
+    --color-border: #334155;
+    --color-text-main: #f8fafc;
+    --color-text-muted: #94a3b8;
+    --color-accent: #6366f1;
+    --color-accent-hover: #4f46e5;
+  }
+
+  body {
+    @apply bg-slate-950 text-slate-100 font-sans antialiased selection:bg-indigo-500 selection:text-white min-h-screen;
+  }
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* Custom Glassmorphism Cards */
+.glass-card {
+  background: rgba(30, 41, 59, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-card-hover {
+  transition: all 0.2s ease-in-out;
+}
+
+.glass-card-hover:hover {
+  transform: translateY(-2px);
+  border-color: rgba(99, 102, 241, 0.3);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(99, 102, 241, 0.1);
+}
+
+/* Priority Badges - Single line, crisp pills */
+.badge-critical {
+  @apply bg-rose-500/15 text-rose-400 border border-rose-500/30 px-3 py-1 rounded-full text-[11px] font-bold tracking-wider uppercase whitespace-nowrap inline-flex items-center justify-center shrink-0;
+}
+
+.badge-high {
+  @apply bg-amber-500/15 text-amber-400 border border-amber-500/30 px-3 py-1 rounded-full text-[11px] font-bold tracking-wider uppercase whitespace-nowrap inline-flex items-center justify-center shrink-0;
+}
+
+.badge-medium {
+  @apply bg-blue-500/15 text-blue-400 border border-blue-500/30 px-3 py-1 rounded-full text-[11px] font-bold tracking-wider uppercase whitespace-nowrap inline-flex items-center justify-center shrink-0;
+}
+
+.badge-low {
+  @apply bg-slate-500/15 text-slate-400 border border-slate-500/30 px-3 py-1 rounded-full text-[11px] font-bold tracking-wider uppercase whitespace-nowrap inline-flex items-center justify-center shrink-0;
+}
+
+/* Status Badges - Single line, crisp pills */
+.badge-open {
+  @apply bg-sky-500/15 text-sky-400 border border-sky-500/30 px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap inline-flex items-center justify-center shrink-0;
+}
+
+.badge-in-progress {
+  @apply bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap inline-flex items-center justify-center shrink-0;
+}
+
+.badge-escalated {
+  @apply bg-rose-500/15 text-rose-400 border border-rose-500/30 px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap inline-flex items-center justify-center shrink-0 animate-pulse;
+}
+
+.badge-resolved {
+  @apply bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap inline-flex items-center justify-center shrink-0;
+}
+
+.badge-closed {
+  @apply bg-slate-500/15 text-slate-400 border border-slate-500/30 px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap inline-flex items-center justify-center shrink-0;
+}
+
+/* SLA Status Badges - Single line, crisp pills */
+.sla-within {
+  @apply bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 px-2.5 py-1 rounded-full text-xs font-semibold whitespace-nowrap inline-flex items-center justify-center gap-1 shrink-0;
+}
+
+.sla-risk {
+  @apply bg-amber-500/15 text-amber-400 border border-amber-500/30 px-2.5 py-1 rounded-full text-xs font-semibold whitespace-nowrap inline-flex items-center justify-center gap-1 shrink-0;
+}
+
+.sla-breached {
+  @apply bg-rose-500/15 text-rose-400 border border-rose-500/30 px-2.5 py-1 rounded-full text-xs font-semibold whitespace-nowrap inline-flex items-center justify-center gap-1 shrink-0;
+}
